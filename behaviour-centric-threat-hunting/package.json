@@ -1,0 +1,21 @@
+{
+  "name": "threat-hunting-system",
+  "version": "1.0.0",
+  "description": "Behaviour-Centric Threat Hunting System (MERN Stack)",
+  "scripts": {
+    "start": "node server/index.js",
+    "server": "nodemon server/index.js",
+    "client": "npm run dev --prefix client",
+    "dev": "concurrently \"npm run server\" \"npm run client\""
+  },
+  "dependencies": {
+    "concurrently": "^8.2.2",
+    "cors": "^2.8.6",
+    "csv-parser": "^3.2.0",
+    "dotenv": "^17.2.4",
+    "express": "^5.2.1",
+    "mongoose": "^9.2.0",
+    "nodemon": "^3.1.11",
+    "socket.io": "^4.8.3"
+  }
+}

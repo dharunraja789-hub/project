@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GuardianAI | Behaviour-Centric Threat Hunting</title>
+    <meta name="description"
+        content="Proactive threat hunting system using AI-driven behavioural analysis and anomaly detection.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i data-lucide="shield-alert" class="logo-icon"></i>
+                <span>GuardianAI</span>
+            </div>
+            <nav class="nav">
+                <a href="#" class="nav-item active" id="nav-dashboard">
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="nav-item" id="nav-anomalies">
+                    <i data-lucide="activity"></i>
+                    <span>Anomalies</span>
+                    <span class="badge badge-red">4</span>
+                </a>
+                <a href="#" class="nav-item" id="nav-endpoints">
+                    <i data-lucide="pc-case"></i>
+                    <span>Endpoints</span>
+                </a>
+                <a href="#" class="nav-item" id="nav-network">
+                    <i data-lucide="network"></i>
+                    <span>Network</span>
+                </a>
+                <a href="#" class="nav-item" id="nav-settings">
+                    <i data-lucide="settings"></i>
+                    <span>Settings</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="system-status">
+                    <div class="status-dot online"></div>
+                    <span>System Online</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="header">
+                <div class="header-search">
+                    <i data-lucide="search"></i>
+                    <input type="text" placeholder="Search behavioural patterns, endpoints, or alerts...">
+                </div>
+                <div class="header-actions">
+                    <div class="risk-summary">
+                        <span class="label">Global Risk Score:</span>
+                        <span class="value risk-medium">42</span>
+                    </div>
+                    <button class="btn btn-icon">
+                        <i data-lucide="bell"></i>
+                    </button>
+                    <div class="user-profile">
+                        <img src="https://ui-avatars.com/api/?name=Admin&background=0047FF&color=fff" alt="User">
+                    </div>
+                </div>
+            </header>
+
+            <section class="dashboard-grid">
+                <!-- Top Row: Key Stats -->
+                <div class="card stat-card">
+                    <div class="stat-icon blue">
+                        <i data-lucide="users"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Active Users</h3>
+                        <p class="stat-value">1,284</p>
+                        <span class="stat-trend trend-up">+12% vs baseline</span>
+                    </div>
+                </div>
+                <div class="card stat-card">
+                    <div class="stat-icon blue">
+                        <i data-lucide="database"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Data Collected</h3>
+                        <p class="stat-value">4.2 TB</p>
+                        <span class="stat-trend">Last 24h</span>
+                    </div>
+                </div>
+                <div class="card stat-card">
+                    <div class="stat-icon red">
+                        <i data-lucide="alert-triangle"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Total Anomalies</h3>
+                        <p class="stat-value">18</p>
+                        <span class="stat-trend trend-down">-5% from yesterday</span>
+                    </div>
+                </div>
+                <div class="card stat-card">
+                    <div class="stat-icon green">
+                        <i data-lucide="shield-check"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Health Index</h3>
+                        <p class="stat-value">98.4%</p>
+                        <span class="stat-trend trend-up">Stable</span>
+                    </div>
+                </div>
+
+                <!-- Middle Row: Charts -->
+                <div class="card chart-card wide">
+                    <div class="card-header">
+                        <h2>Behavioural Baseline vs. Current Activity</h2>
+                        <div class="card-actions">
+                            <select class="select-sm">
+                                <option>Last 24 Hours</option>
+                                <option>Last 7 Days</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="behaviourChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="card chart-card">
+                    <div class="card-header">
+                        <h2>Risk Distribution</h2>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="riskDistributionChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Bottom Row: Alerts and Recent Activity -->
+                <div class="card list-card wide">
+                    <div class="card-header">
+                        <h2>Critical Behavioural Alerts</h2>
+                        <button class="btn btn-link">View All</button>
+                    </div>
+                    <div class="alert-list" id="alert-list">
+                        <!-- Alerts injected by JS -->
+                    </div>
+                </div>
+
+                <div class="card list-card">
+                    <div class="card-header">
+                        <h2>Recent Monitoring</h2>
+                    </div>
+                    <div class="monitoring-list" id="monitoring-list">
+                        <!-- Monitoring items injected by JS -->
+                    </div>
+                </div>
+
+                <!-- Abstract / About Section -->
+                <div class="card wide"
+                    style="grid-column: span 4; background: linear-gradient(135deg, #0047FF 0%, #0036C2 100%); color: white;">
+                    <div class="card-header">
+                        <h2 style="color: white;">Project Overview: Behaviour-Centric Threat Hunting</h2>
+                    </div>
+                    <p style="font-size: 15px; line-height: 1.6; opacity: 0.9; margin-bottom: 20px;">
+                        In recent years, cyber attacks have become increasingly complex, making traditional
+                        signature-based security mechanisms ineffective. This system implements a
+                        <strong>Behaviour-Centric Threat Hunting</strong> approach that focuses on analyzing user and
+                        system behaviour to proactively detect malicious activities.
+                    </p>
+                    <p style="font-size: 15px; line-height: 1.6; opacity: 0.9;">
+                        The proposed system establishes a baseline model representing normal behaviour patterns. Machine
+                        learning-based anomaly detection identifies deviations, and a risk scoring mechanism prioritizes
+                        alerts. By emphasizing behavioural analysis, we improve detection accuracy and enhance overall
+                        cyber security posture against advanced threats.
+                    </p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modals, etc. -->
+    <div id="alert-detail-modal" class="modal">
+        <!-- Details can be added here -->
+    </div>
+
+    <script src="main.js"></script>
+</body>
+
+</html>
